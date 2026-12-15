@@ -1,0 +1,6 @@
+{
+  "name": "24-7-self-booking-page",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

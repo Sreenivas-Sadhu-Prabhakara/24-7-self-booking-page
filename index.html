@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'">
+  <title>24/7 self-booking request page for field-service firms · Open MSME</title>
+  <meta name="description" content="A login-free page that collects a structured service request — job, preferred day, written address and photos — and hands the customer a ready-to-send WhatsApp or email message. It cannot reserve a slot; the firm confirms.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="24/7 self-booking request page for field-service firms · Open MSME">
+  <meta property="og:description" content="Structured after-hours job intake for electricians, plumbers and appliance technicians. The customer sends the request from their own WhatsApp or email; the firm confirms the time.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/booking.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">self-booking</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Field service · India &amp; Philippines</div>
+        <h1 id="page-title">Ask for a service visit</h1>
+        <p class="lede" id="page-lede">Fill this in at any hour. It builds one complete message — job, preferred day, written address, photos — that you then send from your own WhatsApp or email. The firm replies to confirm a time.</p>
+        <div class="who">
+          <span class="pill">No login, no account</span>
+          <span class="pill">Nothing leaves your phone until you send it</span>
+          <span class="pill" id="hours-pill" hidden></span>
+        </div>
+        <div class="cannot">
+          <b>This page cannot hold a time for you.</b>
+          It has no connection to the firm&rsquo;s diary, so picking a day here books nothing and reserves nothing. You are sending a <strong>request</strong>. Treat the visit as arranged only when someone from the firm replies and says so.
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <noscript>
+        <div class="note">This page needs JavaScript to build your request message. Without it, nothing here can work — please call or message the firm directly instead.</div>
+      </noscript>
+
+      <div class="cols calc">
+        <section class="card">
+          <h2>Your request</h2>
+          <p class="firmhead" id="firm-head" hidden></p>
+          <div class="summary" id="summary" role="alert" aria-live="assertive"></div>
+
+          <form id="form" novalidate>
+            <fieldset>
+              <legend>1 &middot; What needs attention</legend>
+              <p class="steplede">The firm reads this to decide who to send and what to bring.</p>
+
+              <div class="field">
+                <label for="service">Service needed</label>
+                <select id="service" name="service" aria-describedby="service-err" required>
+                  <option value="">Choose a service</option>
+                </select>
+                <p class="err" id="service-err"></p>
+              </div>
+
+              <div class="field">
+                <label for="appliance">Appliance or equipment <span class="hint">optional, but it helps us bring the right parts</span></label>
+                <input type="text" id="appliance" name="appliance" autocomplete="off" placeholder="e.g. Voltas 1.5 ton split AC, about 5 years old">
+              </div>
+
+              <div class="field">
+                <label for="problem">What is wrong</label>
+                <p class="steplede" id="problem-hint">Say what happens, and since when. A line or two is enough.</p>
+                <textarea id="problem" name="problem" aria-describedby="problem-hint problem-err" required placeholder="e.g. Not cooling since Friday. Outdoor unit makes a loud rattle. Indoor unit drips water onto the floor."></textarea>
+                <p class="err" id="problem-err"></p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2 &middot; When would suit you</legend>
+              <p class="steplede">A preference, not a reservation &mdash; the firm will reply with a time it can actually make.</p>
+
+              <div class="row2">
+                <div class="field">
+                  <label for="date">Preferred day</label>
+                  <input type="date" id="date" name="date" aria-describedby="date-err" required>
+                  <p class="err" id="date-err"></p>
+                </div>
+                <div class="field">
+                  <label for="window">Preferred time of day</label>
+                  <select id="window" name="window" aria-describedby="window-err" required>
+                    <option value="">Choose a time of day</option>
+                  </select>
+                  <p class="err" id="window-err"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3 &middot; Where the technician should go</legend>
+              <p class="steplede">A written address, please. A dropped pin alone sends a technician to a wrong gate.</p>
+
+              <div class="field">
+                <label for="addressLine">House / building number and street</label>
+                <input type="text" id="addressLine" name="addressLine" autocomplete="street-address" aria-describedby="addressLine-err" required placeholder="e.g. 12 MG Road, Flat 3B, above the bank">
+                <p class="err" id="addressLine-err"></p>
+              </div>
+
+              <div class="row2">
+                <div class="field">
+                  <label for="area">Area or landmark <span class="hint">optional</span></label>
+                  <input type="text" id="area" name="area" autocomplete="address-level3" placeholder="e.g. Jayanagar 4th Block">
+                </div>
+                <div class="field">
+                  <label for="city">City or town</label>
+                  <input type="text" id="city" name="city" autocomplete="address-level2" aria-describedby="city-err" required>
+                  <p class="err" id="city-err"></p>
+                </div>
+              </div>
+
+              <div class="row2">
+                <div class="field">
+                  <label for="postcode">PIN / postcode <span class="hint">optional</span></label>
+                  <input type="text" id="postcode" name="postcode" autocomplete="postal-code" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="mapLink">Location link <span class="hint">optional</span></label>
+                  <input type="text" id="mapLink" name="mapLink" inputmode="url" aria-describedby="mapLink-hint mapLink-err" placeholder="paste a link from your own map app">
+                  <p class="err" id="mapLink-err"></p>
+                </div>
+              </div>
+              <p class="steplede" id="mapLink-hint">There is no map on this page, by design &mdash; an embedded map would need a paid key and would call out to a map provider from your browser. If you want, open your own map app, copy the share link for your location, and paste it above. It travels only inside the message you send.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>4 &middot; Photos of the problem <span class="hint">optional</span></legend>
+              <p class="steplede">Photos chosen here stay on your device. This page has nowhere to upload them, so it never sends them and the firm never receives them from here. Pick them so you can check they show the fault clearly, then attach the same photos in WhatsApp or your email app after the message opens.</p>
+              <div class="field">
+                <label class="filebtn" for="photos">Choose photos to check</label>
+                <input type="file" id="photos" name="photos" accept="image/*" multiple aria-describedby="photos-note">
+                <div class="shots" id="shots"></div>
+                <p class="steplede" id="photos-note">Nothing is uploaded. Clearing this list changes nothing anywhere else.</p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>5 &middot; Who to ask for</legend>
+              <div class="row2">
+                <div class="field">
+                  <label for="name">Your name</label>
+                  <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err" required>
+                  <p class="err" id="name-err"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Mobile number</label>
+                  <p class="steplede" id="phone-hint">Used by the firm to reply. <span id="phone-example"></span></p>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint phone-err" required>
+                  <p class="err" id="phone-err"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="notes">Anything else <span class="hint">optional</span></label>
+                <input type="text" id="notes" name="notes" placeholder="e.g. gate code, dog in the yard, lift out of service">
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>6 &middot; How you will send it</legend>
+              <p class="steplede">You send the message yourself, from your own account. This page cannot send anything.</p>
+              <div class="radios" id="channels" role="radiogroup" aria-describedby="channel-err" aria-label="How you will send the request">
+                <label>
+                  <input type="radio" name="channel" value="whatsapp" id="ch-whatsapp" checked>
+                  <span><span class="rl">WhatsApp</span><span class="rh" id="ch-whatsapp-hint">Opens WhatsApp with the message already typed. You press send.</span></span>
+                </label>
+                <label>
+                  <input type="radio" name="channel" value="email" id="ch-email">
+                  <span><span class="rl">Email</span><span class="rh" id="ch-email-hint">Opens your email app with the message already written. You press send.</span></span>
+                </label>
+              </div>
+              <p class="err" id="channel-err"></p>
+            </fieldset>
+
+            <div class="btnrow">
+              <button class="btn primary" id="check" type="submit">Check and show my message</button>
+              <button class="btn ghost" id="reset" type="button">Clear the form</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card sticky" id="preview" aria-labelledby="preview-h">
+          <h2 id="preview-h">The message you will send</h2>
+          <p class="steplede" id="preview-lede">Fill in the form and press <strong>Check and show my message</strong>. The exact text appears here first, so you can read it before anything leaves your phone.</p>
+          <div id="preview-body" hidden>
+            <pre class="msgbox" id="msg" tabindex="0" aria-label="The message that will be sent"></pre>
+            <div class="btnrow">
+              <a class="btn primary" id="send" href="#" rel="noopener">Open WhatsApp</a>
+              <button class="btn ghost" id="copy" type="button">Copy the text</button>
+            </div>
+            <p class="copied" id="copied" role="status" aria-live="polite"></p>
+            <p><span class="status prepared" id="status" role="status" aria-live="polite">Prepared &mdash; not sent</span></p>
+            <p class="statusnote" id="statusnote">Nothing has been sent yet. Pressing the button above opens your own app with this text; you still have to press send there.</p>
+            <label class="sentmark">
+              <input type="checkbox" id="sentmark">
+              <span>I pressed send in my app. (This is your own note to yourself &mdash; the page has no way to check, and the firm is not told.)</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>What happens after you send it</h2>
+        <ol class="steps">
+          <li>You press the button and your own WhatsApp or email app opens with the message already written.</li>
+          <li>You attach photos there if you have them, then press send. Until you do, the firm knows nothing about your request.</li>
+          <li>The firm reads the message and replies with a time it can make. <strong>That reply is the booking</strong> &mdash; not this page.</li>
+        </ol>
+
+        <h2>What this page cannot do</h2>
+        <p>It is a single file of HTML served from a static host. It has no server, no database and no link to the firm&rsquo;s diary, and it makes no network calls of any kind &mdash; its content-security policy blocks them.</p>
+        <p>So it <strong>cannot</strong> reserve a slot, check whether a technician is free, tell you the firm has seen your request, or know whether you pressed send. Two people can fill this in for the same morning and neither of them is booked. Only the firm&rsquo;s reply sets a time aside for you.</p>
+        <p>It also cannot send anything by itself, upload your photos, or show a map. There is no map because embedding one means a paid map key that is visible to anyone who views the page source, plus a call out to the map provider from your browser &mdash; both of which this tool refuses on purpose. A typed address with a landmark is what a technician actually uses.</p>
+
+        <h2>Where your details go</h2>
+        <p>Everything you type stays in this browser tab. Nothing is stored, logged or transmitted by this page. When you press the send button, the details you entered become the text of a message in <em>your</em> WhatsApp or <em>your</em> email app &mdash; so from that point they sit with you, with whichever app you chose, and with the firm you send them to, under their own privacy terms. Nobody else, including whoever hosts this page, ever sees them.</p>
+        <p>Photos are the exception that matters: they are never part of the message this page builds. They are shown back to you from your own device and go no further unless you attach them yourself in the messaging app.</p>
+        <p>Close the tab and the form is gone. Pressing <strong>Clear the form</strong> does the same thing immediately.</p>
+
+        <details class="assumptions">
+          <summary>Checks this page makes before it shows you a message</summary>
+          <p>An incomplete request that reaches a firm as a message with blank lines is worse than no request at all &mdash; nobody can act on it, and nobody knows to ask. So the page refuses to build a message until it has: a service from the list, a description of the fault of at least ten characters, a real name, a valid mobile number, a written street address, a city, and a day and time still in the future.</p>
+          <p>Mobile numbers are checked against the country the firm set up &mdash; ten digits beginning 6, 7, 8 or 9 for India, ten beginning 9 for the Philippines &mdash; and are rewritten to one international form, so the firm gets one spelling of your number however you typed it.</p>
+          <p>A day in the past is refused, judged by when the chosen time of day ends: at 10 am you can still ask for this morning, at half past noon you cannot. Days more than 90 ahead are refused too. A date that does not exist, such as 31 February, is refused rather than quietly rolled into March.</p>
+          <p>A location link on its own does not satisfy the address requirement; a written address is always needed. Dropdown selections are checked against the published list rather than trusted, so a stray value cannot travel into the message.</p>
+          <p>If anything is missing, the page lists every problem at once, at the top and beside the field, and says what to do about each.</p>
+        </details>
+
+        <div class="note">This page prepares a request. It does not book, confirm, hold or reserve anything. Only a reply from the firm does that.</div>
+      </section>
+
+      <details class="setup" id="setup">
+        <summary>Are you the business? Set up your own booking link</summary>
+        <div class="inner">
+          <p class="steplede">Fill this in once. It builds a link that carries your business details in the link itself &mdash; there is nothing to host but this page and nothing to log in to. Share that link on your Google Business profile, your WhatsApp away message, your invoices and your van. Anyone who opens it sees your services and sends requests to your number.</p>
+          <div class="summary" id="firm-summary" role="alert" aria-live="assertive"></div>
+          <form id="firm-form" novalidate>
+            <div class="row2">
+              <div class="field">
+                <label for="firmName">Business name</label>
+                <input type="text" id="firmName" autocomplete="organization" aria-describedby="firmName-err" required>
+                <p class="err" id="firmName-err"></p>
+              </div>
+              <div class="field">
+                <label for="firmCountry">Country <span class="hint">sets how phone numbers are checked</span></label>
+                <select id="firmCountry" aria-describedby="firmCountry-err" required>
+                  <option value="IN">India</option>
+                  <option value="PH">Philippines</option>
+                </select>
+                <p class="err" id="firmCountry-err"></p>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="firmWhatsapp">WhatsApp number <span class="hint">the one customers message</span></label>
+                <input type="tel" id="firmWhatsapp" aria-describedby="firmWhatsapp-err">
+                <p class="err" id="firmWhatsapp-err"></p>
+              </div>
+              <div class="field">
+                <label for="firmEmail">Email for bookings</label>
+                <input type="email" id="firmEmail" aria-describedby="firmEmail-err">
+                <p class="err" id="firmEmail-err"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="firmServices">Services you offer <span class="hint">one per line &mdash; this becomes the customer&rsquo;s dropdown</span></label>
+              <textarea id="firmServices" aria-describedby="firmServices-err"></textarea>
+              <p class="err" id="firmServices-err"></p>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="firmHours">Hours you actually answer <span class="hint">optional</span></label>
+                <input type="text" id="firmHours" placeholder="e.g. Mon to Sat, 9 am to 7 pm">
+              </div>
+              <div class="field">
+                <label for="firmNote">A line for customers <span class="hint">optional</span></label>
+                <input type="text" id="firmNote" placeholder="e.g. Same-day visits where we can, no guarantee">
+              </div>
+            </div>
+            <div class="btnrow">
+              <button class="btn primary" id="makelink" type="submit">Make my booking link</button>
+              <button class="btn ghost" id="loadcurrent" type="button">Load the details in this page</button>
+            </div>
+          </form>
+          <div class="madelink" id="madelink" hidden>
+            <p class="steplede">Your booking link &mdash; test it before you share it:</p>
+            <p class="linkout" id="linkout"></p>
+            <div class="btnrow">
+              <button class="btn ghost" id="copylink" type="button">Copy the link</button>
+              <a class="btn ghost" id="openlink" href="#">Open it</a>
+            </div>
+            <p class="copied" id="linkcopied" role="status" aria-live="polite"></p>
+            <p class="steplede">The details sit in the part of the link after <code>#</code>, so they are never sent to the host of this page. Change them by editing this form and making the link again. Keep this page honest if you re-word it: it cannot reserve a slot, and must never say it has.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME &middot; open-source tool for MSMEs in India &amp; the Philippines &middot; MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/booking.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
